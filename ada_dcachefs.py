@@ -26,7 +26,7 @@ print(out)
 
 # list directory
 out = fs.ls('/pnfs/grid.sara.nl/data/users/hailih/disk/integration_test', detail=False)
-print("list file:")
+print("list dir:")
 print(out)
 
 # longlist [missing locality information]
@@ -47,12 +47,12 @@ fs.mv('/pnfs/grid.sara.nl/data/users/hailih/disk/integration_test/1GBfile_tmp', 
 
 # delete
 out = fs.rm('/pnfs/grid.sara.nl/data/users/hailih/disk/integration_test/testfile')
-print("mv:")
+print("delete:")
 print(out)
 
 # checksum
 out = fs.checksum('/pnfs/grid.sara.nl/data/users/hailih/disk/integration_test/1GBfile')
-print("mv:")
+print("checksum:")
 print(out)
 
 # stage 
