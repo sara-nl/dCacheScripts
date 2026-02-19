@@ -29,16 +29,15 @@ I ran each test-*.py script several times and picked what seemed the most repres
 
 ### ASCII art graph
 
-
-| HTTP lib | Dir entries per second |
-|-----------------------|------------------|
-| aiohttp               | ████ 251 |
-| http.client           | ██ 126
-| http.client reuse     | ████ 252
-| httpx                 | ████ 250
-| httpx async           | ██████████████████████████████████████████████████ 3369
-| pycurl                | ██ 147
-| requests              | ███ 224
+| HTTP lib              | Dir entries per second |
+|-----------------------|------------------------|
+| aiohttp               | ███ 251                |
+| http.client           | █ 126                  |
+| http.client reuse     | ███ 252                |
+| httpx                 | ███ 250                |
+| httpx async           | ████████████████████████████████████████ 3369 |
+| pycurl                | ██ 147                 |
+| requests              | ███ 224                |
 
 
 ## aiohttp
