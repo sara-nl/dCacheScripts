@@ -102,3 +102,58 @@ wc -l  0,01s user 0,01s system 0% cpu 1:28,31 total
 python3 test-requests.py  2,49s user 0,50s system 5% cpu 57,948 total
 wc -l  0,00s user 0,01s system 0% cpu 57,948 total
 ```
+
+## Asynchronous performance
+
+Looking at how performance (dir entries per second) depends on asynchronous concurrency.
+
+| Concurrency |    Time | Dir entries per second |
+|------------:|--------:|-----------------------|
+|           1 | 8:56,39 | █ 243                 |
+|           2 | 4:12,27 | ██ 516                |
+|           5 | 1:17,07 | █████ 1690            |
+|          10 |   36,13 | ██████████ 3605       |
+|          15 |   23,93 | █████████████████ 5444|
+|          20 |   20,94 | ███████████████████ 6221|
+|          30 |   19,96 | ████████████████████ 6525|
+|          40 |   19,55 | █████████████████████ 6662|
+|          50 |   21,70 | ███████████████████ 6003|
+|         100 |   24,12 | █████████████████ 5400|
+
+
+
+```
+(venv) [onno@mylaptop ~/git/Ada-dCacheScripts] % time bash -c "for i in {1..10} ; do python3 test-httpx-async.py 1 | wc -l ; done | uniq" 
+   13027
+bash -c   25,42s user 5,48s system 5% cpu 8:56,39 total
+
+(venv) [onno@mylaptop ~/git/Ada-dCacheScripts] % time bash -c "for i in {1..10} ; do python3 test-httpx-async.py 2 | wc -l ; done | uniq"
+   13027
+bash -c   26,68s user 5,93s system 12% cpu 4:12,27 total
+
+(venv) [onno@mylaptop ~/git/Ada-dCacheScripts] % time bash -c "for i in {1..10} ; do python3 test-httpx-async.py 5 | wc -l ; done | uniq"
+   13027
+bash -c   17,76s user 3,52s system 27% cpu 1:17,07 total
+
+(venv) [onno@mylaptop ~/git/Ada-dCacheScripts] % time bash -c "for i in {1..10} ; do python3 test-httpx-async.py 10 | wc -l ; done | uniq"
+   13027
+bash -c   11,24s user 1,81s system 36% cpu 36,125 total
+
+(venv) [onno@mylaptop ~/git/Ada-dCacheScripts] % time bash -c "for i in {1..10} ; do python3 test-httpx-async.py 15 | wc -l ; done | uniq"
+   13027
+bash -c   9,51s user 1,37s system 45% cpu 23,934 total
+
+(venv) [onno@mylaptop ~/git/Ada-dCacheScripts] % time bash -c "for i in {1..10} ; do python3 test-httpx-async.py 20 | wc -l ; done | uniq"
+   13027
+bash -c   7,81s user 1,17s system 42% cpu 20,942 total
+
+(venv) [onno@mylaptop ~/git/Ada-dCacheScripts] % time bash -c "for i in {1..10} ; do python3 test-httpx-async.py 30 | wc -l ; done | uniq"
+   13027
+bash -c   11,07s user 1,59s system 63% cpu 19,964 total
+
+(venv) [onno@mylaptop ~/git/Ada-dCacheScripts] % time bash -c "for i in {1..10} ; do python3 test-httpx-async.py 40 | wc -l ; done | uniq"
+   13027
+bash -c   12,63s user 1,57s system 72% cpu 19,552 total
+```
+
+

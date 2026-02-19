@@ -1,4 +1,5 @@
 import os
+import sys
 import asyncio
 from urllib.parse import quote
 import httpx
@@ -7,7 +8,12 @@ BASE = "https://dcacheview.grid.surfsara.nl:22881"
 API = "/api/v1/namespace"
 start_path = "/pnfs/grid.sara.nl/data/users/onno"
 
-CONCURRENCY = 10
+
+# Get concurrency from the command line, else use 10 as default.
+if len(sys.argv) > 1:
+    CONCURRENCY = int(sys.argv[1])
+else:
+    CONCURRENCY = 10
 
 
 # ---------- netrc ----------
