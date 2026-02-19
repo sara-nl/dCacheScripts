@@ -17,15 +17,15 @@ I ran each test-*.py script several times and picked what seemed the most repres
 
 ## Result overview
 
-| HTTP lib | Dir entries per second | Remark |
-|----------|-----------------------:|--------|
-| aiohttp                 |   251 |
-| http.client             |   126 |
-| http.client reuse conn  |   252 |
-| httpx                   |   250 |
-| httpx async             |  3369 | Asynchronous; increases load on API
-| pycurl                  |   147 |
-| requests                |   224 |
+| HTTP lib                |    Time | Dir entries per second | Remark |
+|-------------------------|--------:|-----------------------:|--------|
+| aiohttp                 |   51,84 |   251 |
+| http.client             | 1:42,84 |   126 |
+| http.client reuse conn  |   51,51 |   252 |
+| httpx                   |   51,93 |   250 |
+| httpx async             |    3,87 |  3369 | Asynchronous; increases load on API
+| pycurl                  | 1:28,31 |   147 |
+| requests                |   57,95 |   224 |
 
 ### ASCII art graph
 
