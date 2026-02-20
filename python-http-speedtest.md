@@ -120,7 +120,7 @@ Looking at how performance (dir entries per second) depends on asynchronous conc
 |          50 |   21,70 | ███████████████████ 6003|
 |         100 |   24,12 | █████████████████ 5400|
 
-
+[These numbers are from a production system. Other workflows may have interfered.]
 
 ```
 (venv) [onno@mylaptop ~/git/Ada-dCacheScripts] % time bash -c "for i in {1..10} ; do python3 test-httpx-async.py 1 | wc -l ; done | uniq" 
@@ -156,4 +156,14 @@ bash -c   11,07s user 1,59s system 63% cpu 19,964 total
 bash -c   12,63s user 1,57s system 72% cpu 19,552 total
 ```
 
+### Concurrency analysis
 
+Asynchronous execution can significantly speed up directory listings. Other API operations, such as staging, are handled by the dCache bulk service, so parallelism is not required there.
+
+Directory listings are processed by the dCache PnfsManager. Our PnfsManager is currently configured with 24 threads for handling listings. It assigns a listing request to a thread based on a hash of the directory name. As a result, listings for the same directory are always handled by the same thread, allowing them to be combined efficiently.
+
+However, this design also has a drawback. If one thread is occupied with listing a very large directory, all other listings mapped to that same thread must wait in the queue — even if other threads are idle. This can cause performance degradation and timeouts when listing directories containing on the order of a million entries.
+
+If multiple such large listings are started in parallel, the situation can worsen: several threads may become saturated, causing many other listing requests to queue up and potentially leading to further timeouts.
+
+In conclusion, a moderate level of concurrency (around 10) can significantly improve performance when listing many small directories. For very large directories, however, concurrency should be kept low—or even limited to 1. I would therefore recommend a default concurrency of 1, while allowing users to increase it up to 10, with a clear warning about the potential impact on other users.
