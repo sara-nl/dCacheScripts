@@ -40,7 +40,7 @@ I ran each test-*.py script several times and picked what seemed the most repres
 | httpx                 | ███ 250                |
 | httpx async 10        | ████████████████████████████████████████ 3369 |
 | pycurl                | ██ 147                 |
-| pycurl async          | ██ 201                 |
+| pycurl reuse conn     | ██ 201                 |
 | requests              | ███ 224                |
 
 ## aiohttp
