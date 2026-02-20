@@ -26,6 +26,7 @@ I ran each test-*.py script several times and picked what seemed the most repres
 | httpx                   |   51,93 |   250 |
 | httpx async 10          |    3,87 |  3369 | Asynchronous; increases load on dCache
 | pycurl                  | 1:28,31 |   147 |
+| pycurl resuse conn      | 1:04,77 |   201 |
 | requests                |   57,95 |   224 |
 
 ### ASCII art graph
@@ -39,6 +40,7 @@ I ran each test-*.py script several times and picked what seemed the most repres
 | httpx                 | ███ 250                |
 | httpx async 10        | ████████████████████████████████████████ 3369 |
 | pycurl                | ██ 147                 |
+| pycurl async          | ██ 201                 |
 | requests              | ███ 224                |
 
 ## aiohttp
