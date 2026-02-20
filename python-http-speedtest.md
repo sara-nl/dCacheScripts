@@ -160,7 +160,9 @@ bash -c   12,63s user 1,57s system 72% cpu 19,552 total
 
 Asynchronous execution can significantly speed up directory listings. Other API operations, such as staging, are handled by the dCache bulk service, so parallelism is not required there.
 
-Directory listings are processed by the dCache PnfsManager. Our PnfsManager is currently configured with 24 threads for handling listings. It assigns a listing request to a thread based on a hash of the directory name. As a result, listings for the same directory are always handled by the same thread, allowing them to be combined efficiently.
+While doing these tests, I looked at the load on the API node and the database server. The load increased visibly but the level was not alarming. The bottleneck was most likely the PnfsManager.
+
+Directory listings are processed by the dCache PnfsManager service. Our PnfsManager is currently configured with 24 threads for handling listings. It assigns a listing request to a thread based on a hash of the directory name. As a result, listings for the same directory are always handled by the same thread, allowing them to be combined efficiently.
 
 However, this design also has a drawback. If one thread is occupied with listing a very large directory, all other listings mapped to that same thread must wait in the queue — even if other threads are idle. This can cause performance degradation and timeouts when listing directories containing on the order of a million entries.
 
