@@ -12,7 +12,7 @@ This branch investigates performance of various HTTP libraries in Python. All te
     pip install pycurl
     pip install requests
 
-I ran each test-*.py script several times and picked what seemed the most representative measurement.
+I ran each test-*.py script several times and picked what seemed the most representative measurement. 
 
 
 ## Result overview
@@ -20,10 +20,11 @@ I ran each test-*.py script several times and picked what seemed the most repres
 | HTTP lib                |    Time | Dir entries per second | Remark |
 |-------------------------|--------:|-----------------------:|--------|
 | aiohttp                 |   51,84 |   251 |
+| aiohttp async 10        |    4,53 |  2875 | Concurrency 10; increases load on dCache
 | http.client             | 1:42,84 |   126 |
 | http.client reuse conn  |   51,51 |   252 |
 | httpx                   |   51,93 |   250 |
-| httpx async             |    3,87 |  3369 | Asynchronous; increases load on API
+| httpx async 10          |    3,87 |  3369 | Asynchronous; increases load on dCache
 | pycurl                  | 1:28,31 |   147 |
 | requests                |   57,95 |   224 |
 
@@ -32,13 +33,13 @@ I ran each test-*.py script several times and picked what seemed the most repres
 | HTTP lib              | Dir entries per second |
 |-----------------------|------------------------|
 | aiohttp               | ███ 251                |
+| aiohttp async 10      | ██████████████████████████████████ 2875 |
 | http.client           | █ 126                  |
 | http.client reuse     | ███ 252                |
 | httpx                 | ███ 250                |
-| httpx async           | ████████████████████████████████████████ 3369 |
+| httpx async 10        | ████████████████████████████████████████ 3369 |
 | pycurl                | ██ 147                 |
 | requests              | ███ 224                |
-
 
 ## aiohttp
 
@@ -47,6 +48,17 @@ I ran each test-*.py script several times and picked what seemed the most repres
    13027
 python3 test-aiohttp.py  1,29s user 0,34s system 3% cpu 51,838 total
 wc -l  0,00s user 0,01s system 0% cpu 51,839 total
+```
+
+## aiohttp parallel
+
+Concurrency 10.
+
+```
+(venv) [onno@mylaptop ~/git/Ada-dCacheScripts] % time python3 test-aiohttp-parallel.py 10 | wc -l
+   13027
+python3 test-aiohttp-parallel.py 10  0,78s user 0,24s system 22% cpu 4,532 total
+wc -l  0,01s user 0,01s system 0% cpu 4,531 total
 ```
 
 ## http.client
